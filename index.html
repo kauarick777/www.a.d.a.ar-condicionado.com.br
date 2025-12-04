@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A.D.A AR-CONDICIONADO — Serviços de Climatização</title>
+  <meta name="description"
+    content="Instalação, manutenção e conserto de ar-condicionado residencial e comercial. Atendimento rápido e profissional." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      /* deep navy */
+      --accent: #00a8ff;
+      /* bright cyan */
+      --accent-2: #ffd166;
+      /* warm yellow */
+      --muted: #9aa6b2;
+      --card: #0f1720;
+      --radius: 14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #07101a);
+      color: #e6eef6;
+      line-height: 1.5
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 60
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #042a3a
+    }
+
+    .logo small {
+      font-size: 10px;
+      opacity: .9
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600
+    }
+
+    nav a.cta {
+      background: var(--accent);
+      color: #02252f;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-left: 22px
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 28px auto;
+      padding: 0 18px
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin: 0 0 10px
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 0;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042a3a
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted)
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.6)
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px
+    }
+
+    .service {
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02)
+    }
+
+    .service h4 {
+      margin: 8px 0 6px
+    }
+
+    .service p {
+      color: var(--muted);
+      margin: 0
+    }
+
+    .about {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 30px
+    }
+
+    .about img {
+      width: 240px;
+      border-radius: 12px;
+      object-fit: cover
+    }
+
+    .testimonials {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .testimonial {
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent)
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 18px;
+      margin-top: 28px
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: transparent;
+      color: inherit
+    }
+
+    .contact .info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px 0;
+      color: var(--muted);
+      text-align: center
+    }
+
+    /* responsive */
+    @media (max-width:920px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .services {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .contact {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media (max-width:520px) {
+      .services {
+        grid-template-columns: 1fr
+      }
+
+      header {
+        padding: 12px
+      }
+
+      .logo {
+        width: 46px;
+        height: 46px
+      }
+
+      .hero h1 {
+        font-size: 28px
+      }
+    }
+
+    /* small utilities */
+    .muted {
+      color: var(--muted)
+    }
+
+    .icon {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      display: grid;
+      place-items: center;
+      margin-right: 10px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden>
+        <div style="text-align:center;line-height:1">
+          <div style="font-size:14px">A.D.A</div>
+          <small>AR</small>
+        </div>
+      </div>
+      <div>
+        <div style="font-weight:800">A.D.A AR-CONDICIONADO</div>
+        <div style="font-size:12px;color:var(--muted)">Instalação • Manutenção </div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#servicos">Instalação, manutenção </a>
+      <a href="#sobre">A empresa foi criada em 18/01/2016</a>
+      <a href="#contato 11967174074 ">11967174074</a>
+      <a class="cta" href="tel:Telefone 11967174074"> Para mais informações</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Climatização eficiente para sua casa ou empresa</h1>
+        <p class="lead">Mais de 10 anos de experiência em instalação, manutenção e limpeza de ar-condicionado.
+          Atendimento rápido e garantia de serviço.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary"
+            onclick="document.getElementById('contato-form').scrollIntoView({behavior:'smooth'})">Solicitar
+            Orçamento</button>
+          <button class="btn btn-ghost" onclick="location.href='#servicos'">Ver Serviços</button>
+        </div>
+
+        <div class="card" style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <div style="flex:1">
+            <div style="font-size:12px;color:var(--muted)">Atendimento</div>
+            <div style="font-weight:800"> — Plantão técnico</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12px;color:var(--muted)">Whatsapp</div>
+            <div style="font-weight:700">11967174074</div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Visita técnica + orçamento grátis</h3>
+          <p class="muted">Agende uma visita técnica sem compromisso. Nossos técnicos chegam com kit completo e dão o
+            parecer em até 48h.</p>
+          <ul style="margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14px">
+            <li>Instalação de split e janela</li>
+            <li>Limpeza e higienização</li>
+            <li>Reparo de vazamentos e gás</li>
+          </ul>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <a class="btn btn-primary" href="tel:+5511967174074">Ligar</a>
+            <a class="btn btn-ghost" href="#contato tel:+5511967174074 ">Agendar</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="servicos">
+      <h2 style="margin-top:28px">Nossos serviços</h2>
+      <div class="services">
+        <div class="service card">
+          <div style="display:flex;align-items:center">
+            <span class="icon">❄️</span>
+            <h4>Instalação Residencial e Comercial</h4>
+          </div>
+          <p>Instalamos aparelhos split, cassete e janela com suporte, tubulação e vácuo seguindo normas técnicas.</p>
+        </div>
+
+        <div class="service card">
+          <div style="display:flex;align-items:center">
+            <span class="icon">🧼</span>
+            <h4>Limpeza e Higienização</h4>
+          </div>
+          <p>Lavagem completa, desinfecção e troca de filtros para garantir ar mais limpo e eficiente.</p>
+        </div>
+
+        <div class="service card">
+          <div style="display:flex;align-items:center">
+            <span class="icon">🔧</span>
+            <h4>Reparo & Refrigeração</h4>
+          </div>
+          <p>Detecção de vazamentos, recuperação de gás, troca de compressores e peças com garantia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="about">
+      <div>
+        <h3>Quem somos</h3>
+        <p class="muted">A.D.A Ar-Condicionado é uma empresa familiar com profissionais certificados, atuando há mais de
+          uma década no mercado oferecendo soluções completas em climatização.</p>
+
+        <ul style="margin-top:12px;color:var(--muted)">
+          <li>Técnico com mais de 10 anos de experiência</li>
+          <li>Peças e garantia</li>
+          <li>Atendimento emergencial</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=60"
+        alt="Técnico instalando ar-condicionado" />
+    </section>
+
+    <section class="testimonials">
+      <div class="testimonial card">
+        <strong>Maria S.</strong>
+        <p class="muted">"Trocaram o compressor do meu ar e o serviço foi rápido. Técnicos educados e limpeza
+          impecável."</p>
+      </div>
+      <div class="testimonial card">
+        <strong>Empresa XYZ</strong>
+        <p class="muted">"Atendimento ágil e contrato de manutenção anual que nos salvou em dias de calor extremo."</p>
+      </div>
+    </section>
+
+    <section id="contato" class="contact">
+      <div>
+        <h3>Peça um orçamento</h3>
+        <form id="contato-form" class="card" onsubmit="handleSubmit(event)">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div>
+              <label for="nome">Nome</label>
+              <input id="nome" name="nome" required />
+            </div>
+            <div>
+              <label for="telefone">Telefone / Whatsapp</label>
+              <input id="telefone" name="telefone" required />
+            </div>
+          </div>
+          <div style="margin-top:8px">
+            <label for="servico">Serviço de interesse</label>
+            <select id="servico" name="servico">
+              <option>Instalação</option>
+              <option>Higienização</option>
+              <option>Reparo</option>
+              <option>Manutenção preventiva</option>
+            </select>
+          </div>
+          <div style="margin-top:8px">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="4"></textarea>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Enviar</button>
+            <button class="btn btn-ghost" type="button" onclick="location.href='mailto:contato@adaar.com.br'">Enviar por
+              e‑mail</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="card info">
+        <div>
+          <strong>Endereço</strong>
+          <div class="muted">Rua helvetia santa cecilia , 1001 — São Paulo, SP</div>
+        </div>
+        <div>
+          <strong>Telefone</strong>
+          <div class="muted">(11) 967174074</div>
+        </div>
+        <div>
+          <strong>Atendimento</strong>
+          <div class="muted">Seg — Sab: 08:00 — 18:00 • Plantão das 08 as 18</div>
+        </div>
+        <div style="margin-top:12px">
+          <strong>Formas de pagamento</strong>
+          <div class="muted">Cartão, Pix, Boleto</div>
+        </div>
+        <div style="margin-top:12px">
+          <strong>Localização</strong>
+          <div class="muted">[Incorpore aqui um mapa do Google Maps ou iframe]</div>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>A.D.A AR-CONDICIONADO • © <span id="ano"></span> • Todos os direitos reservados</div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const data = {
+        nome: form.nome.value,
+        telefone: form.telefone.value,
+        servico: form.servico.value,
+        mensagem: form.mensagem.value
+      };
+
+      // tentamos abrir o cliente de email com os dados (fallback simples)
+      const subject = encodeURIComponent('Orçamento - ' + data.servico + ' - ' + data.nome);
+      const body = encodeURIComponent(`Nome: ${data.nome}\nTelefone: ${data.telefone}\nServiço: ${data.servico}\n\nMensagem:\n${data.mensagem}`);
+      window.location.href = `mailto:contato@adaar.com.br?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+
+</html>
